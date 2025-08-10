@@ -1,0 +1,12 @@
+version: "3.9"
+services:
+  vyz-bot:
+    build: .
+    container_name: vyz-bot
+    restart: unless-stopped
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TZ=${TZ:-UTC}
+    # Uncomment to keep logs
+    # volumes:
+    #   - ./logs:/logs
